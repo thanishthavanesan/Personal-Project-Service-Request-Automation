@@ -47,20 +47,19 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 ## 📸 Project Screenshots
 
 ### 1. Power Automate Flow Canvas
-<!-- Drag and drop your flow diagram screenshot below this line -->
+<img width="2196" height="1044" alt="{255510FB-CC86-43C1-A54A-88B9C34AC0FD}" src="https://github.com/user-attachments/assets/610f746a-2119-4620-b3b7-6f5b3c182c19" />
 
 
 ### 2. Centralized Excel Database (`Service Request Log.xlsx`)
-<!-- Drag and drop your cleaned Excel table screenshot below this line -->
+<img width="2183" height="808" alt="{3EFE6966-534C-49CA-984F-568733102123}" src="https://github.com/user-attachments/assets/94e4e138-b633-4ede-be5b-ae1ff6387fec" />
 
 
 ### 3. Microsoft Teams Flow Bot Alerts
-<!-- Drag and drop your Teams chat alert screenshot below this line -->
+<img width="2177" height="1336" alt="{5C58D78B-9DE7-4516-9DD2-8B66F889C024}" src="https://github.com/user-attachments/assets/60ba6429-bd7b-4a18-add4-dc96c6f55ebf" />
 
 
 ### 4. Verified Run History
-<!-- Drag and drop your Succeeded run history screenshot below this line -->
-
+<img width="2175" height="443" alt="{781ED385-91D3-459C-B2FB-E8EB48853B1E}" src="https://github.com/user-attachments/assets/dbd12506-f2db-4cfc-b4f0-99cd174c337d" />
 
 ---
 
