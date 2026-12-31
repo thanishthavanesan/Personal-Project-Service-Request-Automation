@@ -88,6 +88,7 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 
 
 Also, the form, logging and alerts run automatically. For reporting, I download the Excel file and import it into Access. A next step would be to automate or link that transfer so the database stays current.
+
 ---
 
 ## 📦 How to Import & Reuse
