@@ -1,6 +1,6 @@
 # Service Request Intake & Routing Automation
 
-An end-to-end IT & Equipment service request workflow built with **Microsoft Power Automate**, **Microsoft Forms**, **Excel Online**, and **Microsoft Teams**. The pipeline automatically captures incoming requests, evaluates urgency, logs structured records to a centralized database, and dispatches real-time alerts—eliminating manual triage.
+An end-to-end IT & Equipment service request workflow built with **Microsoft Power Automate**, **Microsoft Forms**, **Excel Online**, **Microsoft Teams**, and **Microsoft Access**. The pipeline automatically captures incoming requests, evaluates urgency, logs structured records to a centralized database, dispatches real-time alerts, and provides a desktop database front-end for querying, ticket management, and reporting—eliminating manual triage.
 
 ---
 
@@ -10,6 +10,7 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 ![Microsoft Forms](https://img.shields.io/badge/Microsoft%20Forms-038387?style=for-the-badge&logo=microsoft&logoColor=white)
 ![Microsoft Excel](https://img.shields.io/badge/Excel%20Online-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Microsoft Teams](https://img.shields.io/badge/Microsoft%20Teams-6264A7?style=for-the-badge&logo=microsoftteams&logoColor=white)
+![Microsoft Access](https://img.shields.io/badge/Microsoft%20Access-A4373A?style=for-the-badge&logo=microsoftaccess&logoColor=white)
 
 ---
 
@@ -31,6 +32,11 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
                    │                          │
                    ▼                          ▼
      Teams Flow Bot Alert (High)  Teams Flow Bot Alert (Standard)
+                   │                          │
+                   └────────────┬─────────────┘
+                                ▼
+         [ Microsoft Access Front-End (.accdb) ]
+   (Table ──► Escalated Query ──► Ticket Form ──► Summary Report)
 ```
 
 ---
@@ -40,6 +46,11 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 - **Automated Data Logging:** Dynamically maps Form response tokens (`Submission time`, `Requester Name`, `Requester Email`, `Category`, `Urgency`, `Description`) directly into a structured Excel table (`RequestsTable`).
 - **Conditional Routing:** Evaluates the request's urgency level in real time to assign either an **`Escalated`** (`High`) or **`Pending`** (`Low`/`Medium`) status tag.
 - **Instant Notifications:** Delivers formatted **Microsoft Teams Flow bot** alerts with dynamic request details to the appropriate chat, achieving **2–4 second** end-to-end runtimes.
+- **Microsoft Access Database & Reporting (`Service_Request_Tracker.accdb`):** Extends the pipeline with a desktop database front-end featuring:
+  - `RequestsTable` — Structured table storing logged service requests with an auto-numbered primary key (`ID`).
+  - `qry_EscalatedRequests` — Saved query filtering records where `Status = "Escalated"` for immediate triage.
+  - `frm_ServiceRequests` — Form-based ticket viewer for clean, record-by-record management.
+  - `rpt_ServiceRequestsSummary` — Printable summary report displaying timestamps, request details, and total ticket count.
 - **Troubleshooting & Adaptation:** Initially configured with the `Mail (V3)` connector, which returned `Unauthorized` errors due to tenant-level security policies. Pivoted the notification layer to the **Microsoft Teams Flow bot**, resolving the restriction while keeping alerts real-time.
 
 ---
@@ -61,6 +72,20 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 ### 4. Verified Run History
 <img width="2175" height="443" alt="{781ED385-91D3-459C-B2FB-E8EB48853B1E}" src="https://github.com/user-attachments/assets/dbd12506-f2db-4cfc-b4f0-99cd174c337d" />
 
+
+### 5. Microsoft Access — Escalated Requests Query (`qry_EscalatedRequests`)
+<img width="2248" height="162" alt="{38FB9D09-68E0-4C4A-98B2-F0DF48766BDF}" src="https://github.com/user-attachments/assets/78a92d04-6188-4cea-b3e7-1187c7465f92" />
+
+
+
+### 6. Microsoft Access — Ticket Management Form (`frm_ServiceRequests`)
+<img width="1652" height="935" alt="{37F46012-6F02-44E1-A23E-E95F9B6CCA00}" src="https://github.com/user-attachments/assets/d9295e44-9208-4877-84a4-6e7268ec36d9" />
+
+
+
+### 7. Microsoft Access — Summary Report (`rpt_ServiceRequestsSummary`)
+<img width="2184" height="396" alt="{6B7B7F08-31B3-47CE-9F42-9522228F45B0}" src="https://github.com/user-attachments/assets/3d0c33eb-b611-4872-9184-dabea348fd12" />
+
 ---
 
 ## 📦 How to Import & Reuse
@@ -69,3 +94,4 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 2. Open [Power Automate](https://make.powerautomate.com/) → **My flows** → **Import** → **Import Package (Legacy)**.
 3. Upload the `.zip` file and set **Import Setup** to **Create as new**.
 4. Re-link the connections (**Microsoft Forms**, **Excel Online (Business)**, and **Microsoft Teams**) to your own Microsoft 365 account and save.
+5. *(Optional)* Download **`Service_Request_Tracker.accdb`** and open it in **Microsoft Access** to explore the table, `qry_EscalatedRequests` query, `frm_ServiceRequests` form, and `rpt_ServiceRequestsSummary` report.
