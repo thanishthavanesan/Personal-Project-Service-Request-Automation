@@ -86,6 +86,8 @@ An end-to-end IT & Equipment service request workflow built with **Microsoft Pow
 ### 7. Microsoft Access — Summary Report (`rpt_ServiceRequestsSummary`)
 <img width="2184" height="396" alt="{6B7B7F08-31B3-47CE-9F42-9522228F45B0}" src="https://github.com/user-attachments/assets/3d0c33eb-b611-4872-9184-dabea348fd12" />
 
+
+Also, the form, logging and alerts run automatically. For reporting, I download the Excel file and import it into Access. A next step would be to automate or link that transfer so the database stays current.
 ---
 
 ## 📦 How to Import & Reuse
